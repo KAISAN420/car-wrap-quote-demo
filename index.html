@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>曜石車藝 Studio｜透明區間線上初估價</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!--
+    =========================================================================
+    DEMO_CONFIG（5 分鐘快速換皮設定區 — 完全對齊 SPEC.md v1.0）
+    修改下方欄位即可切換為任一包膜／鍍膜店的線上初估頁
+    =========================================================================
+  -->
+  <script>
+    window.DEMO_CONFIG = {
+      shopName: "曜石車藝 Studio（示範店名）",
+      shopLocation: "台北市／台中市（示範地區）",
+      lineId: "@demo-carwrap",
+      lineUrl: "https://line.me/R/ti/p/@demo-carwrap",
+      priceMultiplier: 1.0,
+      currency: "NT$",
+      disclaimerShort: "本估價為參考行情區間，實際須以實車評估為準。",
+      isDemoMode: true,
+      defaultVehicle: "sedan",
+      defaultPackage: "front_ppf"
+    };
+  </script>
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- 頂部品牌列 -->
+    <header class="site-header">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title-row">
+            <h1 id="shop-name" class="brand-name">曜石車藝 Studio（示範店名）</h1>
+            <span id="demo-badge" class="demo-badge">DEMO</span>
+          </div>
+          <p id="shop-tagline" class="brand-tagline">台北市／台中市（示範地區）・透明犀牛皮 PPF / 改色膜 / 陶瓷鍍膜</p>
+        </div>
+      </div>
+
+      <div class="trust-pills" aria-label="服務特色">
+        <span class="trust-pill">透明價格區間</span>
+        <span class="trust-pill">含／不含事先載明</span>
+        <span class="trust-pill">一鍵帶摘要進 LINE</span>
+      </div>
+    </header>
+
+    <!-- 精簡導言 -->
+    <section class="hero-intro">
+      <p class="eyebrow">30 秒線上初估・免留電話・不強迫推銷</p>
+      <h2 class="hero-title">不用私訊等半天，先看懂預算區間與施工範圍</h2>
+      <p class="hero-desc">
+        依您的車型級距、施作項目與膜料等級即時試算參考區間。確認方向後一鍵將需求摘要帶入 LINE，補傳實車照片即可更快安排檔期。
+      </p>
+    </section>
+
+    <!-- 主內容雙欄：左 3 步驟選配 / 右 Sticky 即時估價單 -->
+    <main class="layout-grid">
+      <div class="steps-col">
+        <!-- Step 01：選擇車型級距 -->
+        <section class="step-card" id="step-vehicle" aria-labelledby="heading-vehicle">
+          <div class="step-header">
+            <span class="step-num">01</span>
+            <div>
+              <h3 id="heading-vehicle" class="step-title">選擇車型級距</h3>
+              <p class="step-desc">依車身尺寸與施工面積估算，實際特殊車型以現場評估為準</p>
+            </div>
+          </div>
+          <div class="vehicle-grid" id="vehicle-options" role="radiogroup" aria-label="車型級距"></div>
+        </section>
+
+        <!-- Step 02：套餐與施作部位 -->
+        <section class="step-card" id="step-package" aria-labelledby="heading-package">
+          <div class="step-header">
+            <span class="step-num">02</span>
+            <div>
+              <h3 id="heading-package" class="step-title">施作方案與部位</h3>
+              <p class="step-desc">可一鍵選取常見套裝，或自由勾選單獨施作部位</p>
+            </div>
+          </div>
+
+          <div class="package-grid" id="package-options" role="radiogroup" aria-label="施作套餐"></div>
+
+          <!-- 自選模式：切換施作材質 -->
+          <div class="sub-block" id="custom-service-block" hidden>
+            <div class="sub-label">自選部位施作項目</div>
+            <div class="segmented" id="service-type-options" role="radiogroup" aria-label="施作項目類型"></div>
+          </div>
+
+          <!-- 改色膜專屬：顏色與質感 -->
+          <div class="sub-block" id="wrap-style-block" hidden>
+            <div class="sub-label-row">
+              <span class="sub-label">改色膜參考色系</span>
+              <span class="sub-value" id="selected-color-name">午夜寶藍</span>
+            </div>
+            <div class="swatch-grid" id="wrap-color-options" role="radiogroup" aria-label="改色膜顏色"></div>
+
+            <div class="sub-label mt-16">膜面質感</div>
+            <div class="segmented" id="wrap-finish-options" role="radiogroup" aria-label="改色膜質感"></div>
+          </div>
+
+          <!-- 6 大可選部位開關 -->
+          <div class="sub-block">
+            <div class="sub-label-row">
+              <span class="sub-label">施作部位（點擊可增減微調）</span>
+              <span class="sub-value" id="selected-parts-count">0 / 6 部位</span>
+            </div>
+            <div class="parts-grid" id="part-toggle-grid" aria-label="可施作部位開關"></div>
+            <p class="inline-tip" id="full-pkg-tip" hidden>
+              <strong>小提醒：</strong>您已勾選全部 6 個部位，切換上方「全車透明 PPF」或「全車改色膜」套裝通常更划算。
+            </p>
+          </div>
+        </section>
+
+        <!-- Step 03：膜料等級與加購 -->
+        <section class="step-card" id="step-grade" aria-labelledby="heading-grade">
+          <div class="step-header">
+            <span class="step-num">03</span>
+            <div>
+              <h3 id="heading-grade" class="step-title">膜料等級與車況加購</h3>
+              <p class="step-desc">清楚標示保固差異與常見前置處理項目，避免現場加價爭議</p>
+            </div>
+          </div>
+
+          <div class="grade-list" id="grade-options" role="radiogroup" aria-label="膜料與保固等級"></div>
+
+          <div class="sub-block">
+            <div class="sub-label">前置處理加購（選填）</div>
+            <div class="addon-list" id="addon-options"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右欄：Sticky 即時估價單與預約行動 -->
+      <aside class="summary-col" aria-label="即時參考估價單">
+        <section class="quote-card" id="step-quote" aria-labelledby="heading-quote">
+          <div class="step-header">
+            <span class="step-num step-num-gold">04</span>
+            <div>
+              <h3 id="heading-quote" class="step-title">即時透明參考估價</h3>
+              <p class="step-desc">參考行情區間，實際須以實車評估為準</p>
+            </div>
+          </div>
+
+          <!-- 價格主區 -->
+          <div class="price-hero">
+            <div class="price-meta-top">
+              <span class="price-caption" id="quote-package-label">迎風面透明 PPF・主流高 CP</span>
+              <span class="warranty-pill" id="quote-warranty-pill">3 年保固</span>
+            </div>
+            <div class="price-range" id="quote-price-range">NT$—</div>
+            <div class="price-sub-row">
+              <span class="meta-chip" id="quote-days">預估工期：1.5–2 天</span>
+              <span class="meta-chip" id="quote-parts-tag">已選 3 個部位</span>
+            </div>
+          </div>
+
+          <!-- 選配重點一覽 -->
+          <dl class="receipt-list" id="receipt-list">
+            <div class="receipt-row">
+              <dt>車型級距</dt>
+              <dd id="summary-vehicle">一般房車</dd>
+            </div>
+            <div class="receipt-row">
+              <dt>外觀設定</dt>
+              <dd id="summary-appearance">透明犀牛皮（保留原漆）</dd>
+            </div>
+            <div class="receipt-row">
+              <dt>選取部位</dt>
+              <dd id="summary-parts">前保桿、引擎蓋、左右後視鏡</dd>
+            </div>
+            <div class="receipt-row">
+              <dt>加購項目</dt>
+              <dd id="summary-addons">無</dd>
+            </div>
+          </dl>
+
+          <!-- 包含 / 不包含折疊明細 -->
+          <details class="detail-accordion" open>
+            <summary class="accordion-summary">
+              <span>報價包含與不包含明細</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </summary>
+            <div class="accordion-body">
+              <div class="inc-exc-grid">
+                <div>
+                  <h4 class="inc-title">明確包含</h4>
+                  <ul id="quote-included-list" class="check-list is-inc"></ul>
+                </div>
+                <div>
+                  <h4 class="exc-title">明確不包含</h4>
+                  <ul id="quote-excluded-list" class="check-list is-exc"></ul>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- LINE 摘要預覽 -->
+          <details class="detail-accordion">
+            <summary class="accordion-summary">
+              <span>預覽將複製至 LINE 的詢價摘要</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </summary>
+            <div class="accordion-body">
+              <pre id="line-summary-preview" class="summary-preview"></pre>
+            </div>
+          </details>
+
+          <!-- 免責聲明 -->
+          <div class="disclaimer-box" id="disclaimer-box">
+            <strong>估價免責聲明：</strong>
+            <span id="disclaimer-text">
+              本試算結果係依據您所選條件計算之「參考行情區間，實際須以實車評估為準」。若實車存在未告知之舊膜老化粉化、特殊空力套件、大面積重烤漆、深層刮傷、凹痕或進口稀有車款複雜曲率，店家將於現場勘車確認後提供最終書面報價，車主有權於確認後決定是否施作。
+            </span>
+          </div>
+
+          <!-- 《個資法》第 8 條同意框 -->
+          <label class="privacy-check" id="privacy-label">
+            <input type="checkbox" id="privacy-consent" />
+            <span class="privacy-box" aria-hidden="true"></span>
+            <span class="privacy-text" id="privacy-text">
+              我已閱讀並同意《估價說明與個資告知》：了解以上金額僅為參考行情區間，非最終報價；並同意將所選條件僅供本次估價與預約聯繫使用。
+            </span>
+          </label>
+          <details class="detail-accordion">
+            <summary class="accordion-summary">
+              <span>展開閱讀《個資法》第 8 條告知摘要</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </summary>
+            <div class="accordion-body">
+              <div class="legal-note">
+                <strong>依據中華民國《個人資料保護法》第 8 條告知：</strong><br />
+                ・<strong>蒐集機關：</strong>本估價頁面所屬汽車包膜／鍍膜店家。<br />
+                ・<strong>蒐集目的：</strong>提供汽車包膜／鍍膜初估區間、預約實車評估與後續客服聯繫。<br />
+                ・<strong>個資類別：</strong>您主動提供於 LINE 對話之暱稱、聯繫方式、車款與選配需求（本示範頁不收集身分證字號、不要求線上刷卡、不自動上傳至外部伺服器）。<br />
+                ・<strong>利用期間與方式：</strong>於本次服務評估與必要保固聯繫期間內，限台灣地區由本店人員透過 LINE 或電話聯繫使用。<br />
+                ・<strong>您的權利：</strong>依《個資法》第 3 條，您得查詢、閱覽、補充、更正、停止蒐集利用或請求刪除。
+              </div>
+            </div>
+          </details>
+          <p class="privacy-error" id="privacy-error" role="alert" hidden>
+            請先勾選上方《估價說明與個資告知》同意框，再開啟 LINE 預約。
+          </p>
+
+          <!-- 主要行動按鈕 -->
+          <div class="cta-stack">
+            <button type="button" id="btn-line-cta" class="btn-primary-line">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+              </svg>
+              <span>複製摘要並開啟 LINE 預約評估</span>
+            </button>
+            <button type="button" id="btn-copy-only" class="btn-secondary-ghost">
+              僅複製報價摘要
+            </button>
+          </div>
+          <p class="cta-note">
+            建議傳送時順便附上車頭／車側 2–3 張實車照片，方便師傅更精準回覆排程與實價。
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p id="footer-shop-info">曜石車藝 Studio（示範店名） · 透明區間線上初估頁</p>
+      <p class="footer-sub">所有金額區間皆為台灣市場參考行情，實際施作條件、稅別與保固條款以各店家實車評估與正式單據為準。</p>
+    </footer>
+  </div>
+
+  <!-- 手機版底部固定價格列 -->
+  <div class="mobile-sticky-bar" aria-label="即時參考價格快捷列">
+    <div>
+      <span class="sticky-label">透明參考區間</span>
+      <strong id="mobile-peek-price" class="sticky-price">NT$—</strong>
+    </div>
+    <a href="#step-quote" class="sticky-cta">查看明細與預約</a>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
