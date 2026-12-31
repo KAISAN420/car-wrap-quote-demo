@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0d12" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="color-scheme" content="dark" />
   <title>曜石車藝 Studio｜透明區間線上初估價</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.v4.css" />
 
   <!--
     =========================================================================
     DEMO_CONFIG（5 分鐘快速換皮設定區）
-    修改下方欄位即可切換為任一包膜／鍍膜店的線上初估頁
+    修改下方欄位即可切換為任一包膜／鍍膜店的專屬線上初估頁
     =========================================================================
   -->
   <script>
@@ -50,17 +51,17 @@
 
       <div class="trust-pills" aria-label="服務特色">
         <span class="trust-pill">選車款免猜級距</span>
-        <span class="trust-pill">可複選加購總計</span>
+        <span class="trust-pill">複選加購即時算</span>
         <span class="trust-pill">一鍵帶摘要進 LINE</span>
       </div>
     </header>
 
-    <!-- 精簡導言 -->
+    <!-- 精簡導言（嚴控字數與斷行，避免孤字） -->
     <section class="hero-intro">
-      <p class="eyebrow">30 秒專業查價・免留電話・不強迫推銷</p>
-      <h2 class="hero-title">選愛車廠牌型號，立即看懂預算區間與施工明細</h2>
+      <p class="eyebrow">30 秒透明初估・免留電話・不強迫推銷</p>
+      <h2 class="hero-title">選愛車型號，立即掌握施工區間與明細</h2>
       <p class="hero-desc">
-        不用自己判斷車身大小，直接選取廠牌與車款即可自動對應級距；支援多項加購即時加總，確認後可一鍵複製連結轉傳討論，或直接帶入 LINE 預約評估。
+        直接挑選廠牌與車款自動對應級距，支援多項加購即時加總；確認方向後可複製試算連結轉傳討論，或一鍵帶入 LINE 預約實車評估。
       </p>
     </section>
 
@@ -71,22 +72,31 @@
         <section class="step-card" id="step-vehicle" aria-labelledby="heading-vehicle">
           <div class="step-header">
             <span class="step-num">01</span>
-            <div>
-              <h3 id="heading-vehicle" class="step-title">選擇愛車廠牌與車款</h3>
-              <p class="step-desc">選擇後將自動對應施工級距，無需自行判斷車體大小</p>
+            <div class="step-header-body">
+              <div class="step-title-row">
+                <h3 id="heading-vehicle" class="step-title">選擇愛車廠牌與車款</h3>
+                <button type="button" id="btn-share-top" class="btn-subtle-link" title="複製目前車款與方案的試算連結">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                  <span>複製試算連結</span>
+                </button>
+              </div>
+              <p class="step-desc">選擇後自動對應車體級距，支援輸入關鍵字快速篩選</p>
             </div>
           </div>
 
           <div class="car-picker-row">
-            <!-- 廠牌：自訂深色可搜尋下拉 -->
+            <!-- 廠牌：深色可搜尋 Combobox -->
             <div class="combobox" id="brand-combobox">
-              <label for="brand-input" class="field-label">廠牌</label>
+              <label for="brand-input" class="field-label">汽車廠牌</label>
               <div class="combobox-control">
                 <input
                   id="brand-input"
                   class="combobox-input"
                   type="text"
-                  placeholder="選擇或搜尋廠牌"
+                  placeholder="點選或輸入廠牌（如 Tesla）"
                   autocomplete="off"
                   role="combobox"
                   aria-expanded="false"
@@ -102,7 +112,7 @@
               <ul id="brand-listbox" class="combobox-menu" role="listbox" hidden></ul>
             </div>
 
-            <!-- 車款：自訂深色可搜尋下拉（未選廠牌也能直接搜尋熱門車款！） -->
+            <!-- 車款：深色可搜尋 Combobox（未選廠牌也能直接搜熱門車款） -->
             <div class="combobox" id="model-combobox">
               <label for="model-input" class="field-label">車款型號</label>
               <div class="combobox-control">
@@ -110,7 +120,7 @@
                   id="model-input"
                   class="combobox-input"
                   type="text"
-                  placeholder="選擇或搜尋車款"
+                  placeholder="點選或輸入型號（如 Model Y）"
                   autocomplete="off"
                   role="combobox"
                   aria-expanded="false"
@@ -125,28 +135,17 @@
               </div>
               <ul id="model-listbox" class="combobox-menu" role="listbox" hidden></ul>
             </div>
-
-            <div class="share-col">
-              <span class="field-label field-label-spacer" aria-hidden="true">&nbsp;</span>
-              <button type="button" id="btn-share-top" class="btn-inline-share" title="複製目前車款與方案的試算連結">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-                </svg>
-                <span>複製連結</span>
-              </button>
-            </div>
           </div>
 
           <div class="mapped-pill-row" id="mapped-pill-row">
             <span class="mapped-dot" aria-hidden="true"></span>
-            <span id="mapped-status-text">已自動對應：房車／跑車（基準價格 ×1.00）</span>
+            <span id="mapped-status-text">目前級距：房車／跑車（基準 ×1.00）</span>
           </div>
 
           <div class="sub-block compact">
             <div class="sub-label-row">
               <span class="sub-label">找不到您的車款？直接點選車體級距</span>
-              <span class="sub-value" id="tier-count-hint">共 4 級距</span>
+              <span class="sub-value">共 4 級距</span>
             </div>
             <div class="vehicle-grid" id="vehicle-options" role="radiogroup" aria-label="車型級距"></div>
           </div>
@@ -156,9 +155,9 @@
         <section class="step-card" id="step-package" aria-labelledby="heading-package">
           <div class="step-header">
             <span class="step-num">02</span>
-            <div>
+            <div class="step-header-body">
               <h3 id="heading-package" class="step-title">施作方案與部位</h3>
-              <p class="step-desc">可一鍵選取常見套裝，或自由勾選單獨施作部位</p>
+              <p class="step-desc">一鍵挑選主流套裝，或自由勾選單獨施作部位</p>
             </div>
           </div>
 
@@ -167,19 +166,19 @@
           <!-- 自選模式：切換施作材質 -->
           <div class="sub-block" id="custom-service-block" hidden>
             <div class="sub-label">自選部位施作項目</div>
-            <div class="segmented" id="service-type-options" role="radiogroup" aria-label="施作項目類型"></div>
+            <div class="segmented seg-2" id="service-type-options" role="radiogroup" aria-label="施作項目類型"></div>
           </div>
 
-          <!-- 改色膜專屬：顏色與質感 -->
+          <!-- 改色膜專屬：質感色卡與膜面 -->
           <div class="sub-block" id="wrap-style-block" hidden>
             <div class="sub-label-row">
-              <span class="sub-label">改色膜參考色系</span>
+              <span class="sub-label">改色膜展間色卡</span>
               <span class="sub-value" id="selected-color-name">午夜寶藍</span>
             </div>
             <div class="swatch-grid" id="wrap-color-options" role="radiogroup" aria-label="改色膜顏色"></div>
 
             <div class="sub-label mt-16">膜面質感</div>
-            <div class="segmented" id="wrap-finish-options" role="radiogroup" aria-label="改色膜質感"></div>
+            <div class="segmented seg-3" id="wrap-finish-options" role="radiogroup" aria-label="改色膜質感"></div>
           </div>
 
           <!-- 6 大可選部位開關 -->
@@ -199,7 +198,7 @@
         <section class="step-card" id="step-grade" aria-labelledby="heading-grade">
           <div class="step-header">
             <span class="step-num">03</span>
-            <div>
+            <div class="step-header-body">
               <h3 id="heading-grade" class="step-title">膜料等級與車況加購</h3>
               <p class="step-desc">支援複選加購即時加總，事先列明前置處理避免現場加價爭議</p>
             </div>
@@ -217,15 +216,15 @@
       <!-- 右欄：Sticky 即時估價單與預約行動 -->
       <aside class="summary-col" aria-label="即時參考估價單">
         <section class="quote-card" id="step-quote" aria-labelledby="heading-quote">
-          <div class="step-header">
+          <div class="step-header compact-header">
             <span class="step-num step-num-gold">04</span>
-            <div>
+            <div class="step-header-body">
               <h3 id="heading-quote" class="step-title">即時透明參考估價</h3>
               <p class="step-desc">參考行情區間，實際須以實車評估為準</p>
             </div>
           </div>
 
-          <!-- 價格主區 -->
+          <!-- 價格主區（單行防折行設計） -->
           <div class="price-hero">
             <div class="price-meta-top">
               <span class="price-caption" id="quote-package-label">迎風面透明 PPF・主流高 CP</span>
@@ -258,8 +257,8 @@
             </div>
           </dl>
 
-          <!-- 包含 / 不包含折疊明細 -->
-          <details class="detail-accordion" open>
+          <!-- 包含 / 不包含折疊明細（動態隨加購項目更新，絕不自相矛盾） -->
+          <details class="detail-accordion">
             <summary class="accordion-summary">
               <span>報價包含與不包含明細</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -304,7 +303,7 @@
           <!-- 《個資法》第 8 條同意框 -->
           <label class="privacy-check" id="privacy-label">
             <input type="checkbox" id="privacy-consent" />
-            <span class="privacy-box" aria-hidden="true"></span>
+            <span class="custom-checkbox" aria-hidden="true"></span>
             <span class="privacy-text" id="privacy-text">
               我已閱讀並同意《估價說明與個資告知》：了解以上金額僅為參考行情區間，非最終報價；並同意將所選條件僅供本次估價與預約聯繫使用。
             </span>
@@ -361,8 +360,8 @@
     </footer>
   </div>
 
-  <!-- 手機版底部固定價格列 -->
-  <div class="mobile-sticky-bar" aria-label="即時參考價格快捷列">
+  <!-- 手機版底部固定價格列（滑至 Step 04 時自動收合） -->
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="即時參考價格快捷列">
     <div>
       <span class="sticky-label">透明參考區間</span>
       <strong id="mobile-peek-price" class="sticky-price">NT$—</strong>
@@ -373,6 +372,6 @@
   <!-- Toast 提示 -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./app.js?v=3"></script>
+  <script type="module" src="./app.v4.js"></script>
 </body>
 </html>
