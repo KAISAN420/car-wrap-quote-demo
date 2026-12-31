@@ -587,8 +587,16 @@ const els = {
   demoBadge: document.getElementById("demo-badge"),
   footerShopInfo: document.getElementById("footer-shop-info"),
   mobilePeekPrice: document.getElementById("mobile-peek-price"),
-  brandSelect: document.getElementById("brand-select"),
-  modelSelect: document.getElementById("model-select"),
+  brandCombobox: document.getElementById("brand-combobox"),
+  brandInput: document.getElementById("brand-input"),
+  brandClear: document.getElementById("brand-clear"),
+  brandToggle: document.getElementById("brand-toggle"),
+  brandListbox: document.getElementById("brand-listbox"),
+  modelCombobox: document.getElementById("model-combobox"),
+  modelInput: document.getElementById("model-input"),
+  modelClear: document.getElementById("model-clear"),
+  modelToggle: document.getElementById("model-toggle"),
+  modelListbox: document.getElementById("model-listbox"),
   btnShareTop: document.getElementById("btn-share-top"),
   mappedStatusText: document.getElementById("mapped-status-text"),
   vehicleOptions: document.getElementById("vehicle-options"),
@@ -636,33 +644,108 @@ function hydrateBranding() {
   document.title = `${DEMO_CONFIG.shopName}｜透明區間線上初估價`;
 }
 
-/* ==================== 渲染廠牌與車款下拉 ==================== */
-function renderBrandSelect() {
-  const options = ['<option value="">請選擇廠牌…</option>'];
-  for (const brand of Object.keys(CAR_CATALOG)) {
-    options.push(
-      `<option value="${brand}" ${state.brand === brand ? "selected" : ""}>${brand}</option>`
-    );
+/* ==================== 渲染自訂深色可搜尋 Combobox ==================== */
+function getAllModelsList() {
+  const list = [];
+  for (const [brand, items] of Object.entries(CAR_CATALOG)) {
+    for (const item of items) {
+      list.push({ brand, model: item.model, tier: item.tier });
+    }
   }
-  els.brandSelect.innerHTML = options.join("");
+  return list;
 }
 
-function renderModelSelect() {
-  if (!state.brand || !CAR_CATALOG[state.brand]) {
-    els.modelSelect.innerHTML = '<option value="">請先選擇廠牌</option>';
-    els.modelSelect.disabled = true;
+function openCombobox(which) {
+  const isBrand = which === "brand";
+  const box = isBrand ? els.brandCombobox : els.modelCombobox;
+  const list = isBrand ? els.brandListbox : els.modelListbox;
+  const input = isBrand ? els.brandInput : els.modelInput;
+  const otherBox = isBrand ? els.modelCombobox : els.brandCombobox;
+  const otherList = isBrand ? els.modelListbox : els.brandListbox;
+  const otherInput = isBrand ? els.modelInput : els.brandInput;
+
+  otherBox.classList.remove("is-open");
+  otherList.hidden = true;
+  otherInput.setAttribute("aria-expanded", "false");
+
+  box.classList.add("is-open");
+  list.hidden = false;
+  input.setAttribute("aria-expanded", "true");
+}
+
+function closeCombobox(which) {
+  const isBrand = which === "brand";
+  const box = isBrand ? els.brandCombobox : els.modelCombobox;
+  const list = isBrand ? els.brandListbox : els.modelListbox;
+  const input = isBrand ? els.brandInput : els.modelInput;
+
+  box.classList.remove("is-open");
+  list.hidden = true;
+  input.setAttribute("aria-expanded", "false");
+}
+
+function renderBrandList(query = "") {
+  const q = query.trim().toLowerCase();
+  const brands = Object.keys(CAR_CATALOG).filter((b) => !q || b.toLowerCase().includes(q));
+  if (brands.length === 0) {
+    els.brandListbox.innerHTML = `<li class="combobox-empty">找不到符合「${query}」的廠牌</li>`;
     return;
   }
-  els.modelSelect.disabled = false;
-  const models = CAR_CATALOG[state.brand];
-  const options = ['<option value="">請選擇車款…</option>'];
-  for (const item of models) {
-    const tierLabel = PRICING_SPEC.carTypes[item.tier].label;
-    options.push(
-      `<option value="${item.model}" ${state.model === item.model ? "selected" : ""}>${item.model}（${tierLabel}）</option>`
-    );
+  els.brandListbox.innerHTML = brands
+    .map(
+      (b) => `
+      <li class="combobox-option ${state.brand === b ? "is-selected" : ""}" role="option" data-pick-brand="${b}" aria-selected="${state.brand === b}">
+        <span>${b}</span>
+        <span class="opt-meta">${CAR_CATALOG[b].length} 款</span>
+      </li>`
+    )
+    .join("");
+}
+
+function renderModelList(query = "") {
+  const q = query.trim().toLowerCase();
+  const source =
+    state.brand && CAR_CATALOG[state.brand]
+      ? CAR_CATALOG[state.brand].map((item) => ({ brand: state.brand, model: item.model, tier: item.tier }))
+      : getAllModelsList();
+
+  const filtered = source.filter(
+    (item) =>
+      !q ||
+      item.model.toLowerCase().includes(q) ||
+      item.brand.toLowerCase().includes(q)
+  );
+
+  if (filtered.length === 0) {
+    els.modelListbox.innerHTML = `<li class="combobox-empty">找不到符合的車款，可改點下方 4 級距</li>`;
+    return;
   }
-  els.modelSelect.innerHTML = options.join("");
+
+  els.modelListbox.innerHTML = filtered
+    .map((item) => {
+      const tierLabel = PRICING_SPEC.carTypes[item.tier].label;
+      const isSelected = state.brand === item.brand && state.model === item.model;
+      const displayLabel = state.brand ? item.model : `${item.brand} ${item.model}`;
+      return `
+      <li class="combobox-option ${isSelected ? "is-selected" : ""}" role="option"
+        data-pick-brand="${item.brand}" data-pick-model="${item.model}" data-pick-tier="${item.tier}"
+        aria-selected="${isSelected}">
+        <span>${displayLabel}</span>
+        <span class="opt-meta">${tierLabel}</span>
+      </li>`;
+    })
+    .join("");
+}
+
+function syncComboboxInputs() {
+  if (document.activeElement !== els.brandInput) {
+    els.brandInput.value = state.brand;
+  }
+  if (document.activeElement !== els.modelInput) {
+    els.modelInput.value = state.model;
+  }
+  els.brandClear.hidden = !state.brand && !els.brandInput.value;
+  els.modelClear.hidden = !state.model && !els.modelInput.value;
 }
 
 /* ==================== 渲染其他控制項 ==================== */
@@ -858,8 +941,7 @@ function syncUI() {
   els.customServiceBlock.hidden = state.packageId !== "custom_parts";
   els.wrapStyleBlock.hidden = visualMode !== "wrap";
 
-  renderBrandSelect();
-  renderModelSelect();
+  syncComboboxInputs();
   renderVehicleOptions();
   renderPackageOptions();
   renderServiceTypeOptions();
@@ -953,17 +1035,91 @@ async function copyTextSafe(text) {
 
 /* ==================== 事件綁定 ==================== */
 function bindEvents() {
-  els.brandSelect.addEventListener("change", () => {
-    state.brand = els.brandSelect.value;
+  // 廠牌 Combobox 互動
+  els.brandInput.addEventListener("focus", () => {
+    renderBrandList(els.brandInput.value === state.brand ? "" : els.brandInput.value);
+    openCombobox("brand");
+  });
+  els.brandInput.addEventListener("input", () => {
+    els.brandClear.hidden = !els.brandInput.value;
+    renderBrandList(els.brandInput.value);
+    openCombobox("brand");
+  });
+  els.brandToggle.addEventListener("click", () => {
+    if (els.brandListbox.hidden) {
+      renderBrandList("");
+      openCombobox("brand");
+      els.brandInput.focus();
+    } else {
+      closeCombobox("brand");
+    }
+  });
+  els.brandClear.addEventListener("click", () => {
+    state.brand = "";
     state.model = "";
+    els.brandInput.value = "";
+    els.modelInput.value = "";
+    renderBrandList("");
+    renderModelList("");
+    syncUI();
+    els.brandInput.focus();
+  });
+  els.brandListbox.addEventListener("click", (e) => {
+    const opt = e.target.closest("[data-pick-brand]");
+    if (!opt) return;
+    state.brand = opt.dataset.pickBrand;
+    state.model = "";
+    els.brandInput.value = state.brand;
+    els.modelInput.value = "";
+    closeCombobox("brand");
+    syncUI();
+    renderModelList("");
+    openCombobox("model");
+    els.modelInput.focus();
+  });
+
+  // 車款 Combobox 互動（未選廠牌也能直接搜尋熱門車款）
+  els.modelInput.addEventListener("focus", () => {
+    renderModelList(els.modelInput.value === state.model ? "" : els.modelInput.value);
+    openCombobox("model");
+  });
+  els.modelInput.addEventListener("input", () => {
+    els.modelClear.hidden = !els.modelInput.value;
+    renderModelList(els.modelInput.value);
+    openCombobox("model");
+  });
+  els.modelToggle.addEventListener("click", () => {
+    if (els.modelListbox.hidden) {
+      renderModelList("");
+      openCombobox("model");
+      els.modelInput.focus();
+    } else {
+      closeCombobox("model");
+    }
+  });
+  els.modelClear.addEventListener("click", () => {
+    state.model = "";
+    els.modelInput.value = "";
+    renderModelList("");
+    syncUI();
+    els.modelInput.focus();
+  });
+  els.modelListbox.addEventListener("click", (e) => {
+    const opt = e.target.closest("[data-pick-model]");
+    if (!opt) return;
+    state.brand = opt.dataset.pickBrand;
+    state.model = opt.dataset.pickModel;
+    state.vehicle = opt.dataset.pickTier;
+    els.brandInput.value = state.brand;
+    els.modelInput.value = state.model;
+    closeCombobox("model");
     syncUI();
   });
 
-  els.modelSelect.addEventListener("change", () => {
-    state.model = els.modelSelect.value;
-    const found = (CAR_CATALOG[state.brand] || []).find((i) => i.model === state.model);
-    if (found) state.vehicle = found.tier;
-    syncUI();
+  // 點擊空白處關閉下拉選單
+  document.addEventListener("click", (e) => {
+    if (!els.brandCombobox.contains(e.target)) closeCombobox("brand");
+    if (!els.modelCombobox.contains(e.target)) closeCombobox("model");
   });
 
   const handleCopyShareLink = async () => {
@@ -1072,3 +1228,5 @@ hydrateBranding();
 restoreStateFromHash();
 bindEvents();
 syncUI();
+renderBrandList("");
+renderModelList("");
