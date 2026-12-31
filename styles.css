@@ -252,62 +252,181 @@ select {
   color: var(--text-secondary);
 }
 
-/* ==================== Step 1: 廠牌車款下拉篩選 ==================== */
+/* ==================== Step 1: 廠牌車款自訂可搜尋 Combobox ==================== */
 .car-picker-row {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto;
   gap: 12px;
   align-items: end;
 }
 
-.field-group {
+.combobox,
+.share-col {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  position: relative;
+  min-width: 0;
 }
 
 .field-label {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-secondary);
+  line-height: 1.2;
 }
 
-.styled-select {
-  width: 100%;
-  height: 44px;
-  padding: 0 36px 0 13px;
+.field-label-spacer {
+  user-select: none;
+}
+
+.combobox-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 46px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background-color: var(--bg-elevated);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23d4b483' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
+  background: var(--bg-elevated);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.combobox-control:hover {
+  border-color: rgba(212, 180, 131, 0.55);
+  background: #151923;
+}
+
+.combobox.is-open .combobox-control,
+.combobox-control:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 180, 131, 0.18);
+  background: #151923;
+}
+
+.combobox-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
   color: var(--text);
   font-size: 0.92rem;
   font-weight: 500;
-  appearance: none;
-  cursor: pointer;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-.styled-select:hover {
-  border-color: var(--gold-border);
-}
-
-.styled-select:focus {
+  padding: 0 58px 0 14px;
   outline: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(212, 180, 131, 0.18);
+  text-overflow: ellipsis;
 }
 
-.styled-select option {
-  background: #12151d;
+.combobox-input::placeholder {
+  color: var(--text-muted);
+}
+
+.combobox-clear {
+  position: absolute;
+  right: 32px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.combobox-clear:hover {
+  background: rgba(212, 180, 131, 0.28);
   color: var(--text);
 }
 
+.combobox-caret {
+  position: absolute;
+  right: 6px;
+  width: 26px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.combobox.is-open .combobox-caret svg {
+  transform: rotate(180deg);
+}
+
+.combobox-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 50;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  max-height: 268px;
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gold-border);
+  background: #141822;
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.62);
+}
+
+.combobox-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.combobox-option:hover,
+.combobox-option.is-active {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.combobox-option.is-selected {
+  background: rgba(212, 180, 131, 0.18);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.opt-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.combobox-option:hover .opt-meta,
+.combobox-option.is-selected .opt-meta {
+  color: rgba(212, 180, 131, 0.9);
+}
+
+.combobox-empty {
+  padding: 14px 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
 .btn-inline-share {
-  height: 44px;
-  padding: 0 14px;
+  height: 46px;
+  padding: 0 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--gold-border);
   background: var(--gold-soft);
@@ -1257,10 +1376,15 @@ select {
 
   .car-picker-row {
     grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 
-  .btn-inline-share {
+  .share-col {
     grid-column: 1 / -1;
+  }
+
+  .field-label-spacer {
+    display: none;
   }
 
   .vehicle-grid {
