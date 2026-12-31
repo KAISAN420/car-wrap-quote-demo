@@ -1,6 +1,5 @@
 /* ==========================================================================
-   曜石車藝 Studio — 極簡精品風・透明區間線上初估頁（選項 A：純排版質感版）
-   設計原則：留白、字級層次、克制配色、零廉價圖形、手機優先
+   曜石車藝 Studio — 極簡精品風・專業車款查價與透明區間初估頁
    ========================================================================== */
 
 :root {
@@ -59,7 +58,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font-family: inherit;
 }
 
@@ -157,7 +157,7 @@ input {
 /* ==================== 導言區 ==================== */
 .hero-intro {
   padding: 36px 0 32px;
-  max-width: 720px;
+  max-width: 740px;
 }
 
 .eyebrow {
@@ -181,7 +181,7 @@ input {
   margin: 0;
   font-size: 0.96rem;
   color: var(--text-secondary);
-  max-width: 60ch;
+  max-width: 62ch;
 }
 
 /* ==================== 主雙欄架構 ==================== */
@@ -252,25 +252,121 @@ input {
   color: var(--text-secondary);
 }
 
-/* ==================== Step 1: 車型級距卡片 ==================== */
+/* ==================== Step 1: 廠牌車款下拉篩選 ==================== */
+.car-picker-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.styled-select {
+  width: 100%;
+  height: 44px;
+  padding: 0 36px 0 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-elevated);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23d4b483' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.styled-select:hover {
+  border-color: var(--gold-border);
+}
+
+.styled-select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 180, 131, 0.18);
+}
+
+.styled-select option {
+  background: #12151d;
+  color: var(--text);
+}
+
+.btn-inline-share {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, transform 0.12s ease;
+}
+
+.btn-inline-share:hover {
+  background: rgba(212, 180, 131, 0.22);
+}
+
+.mapped-pill-row {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(103, 212, 239, 0.08);
+  border: 1px solid rgba(103, 212, 239, 0.26);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #cbeffb;
+}
+
+.mapped-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--cyan);
+}
+
+/* ==================== Step 1: 4 車型級距備援 ==================== */
 .vehicle-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .vehicle-btn {
   text-align: left;
-  padding: 16px;
+  padding: 13px 12px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   color: var(--text);
   cursor: pointer;
-  transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+  transition: border-color 0.18s ease, background 0.18s ease;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .vehicle-btn:hover {
@@ -285,9 +381,9 @@ input {
 }
 
 .vehicle-code {
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -297,19 +393,18 @@ input {
 }
 
 .vehicle-name {
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
 .vehicle-examples {
-  font-size: 0.76rem;
+  font-size: 0.71rem;
   color: var(--text-secondary);
-  margin-top: 2px;
 }
 
 .vehicle-mult {
-  margin-top: 8px;
-  font-size: 0.72rem;
+  margin-top: 5px;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -400,6 +495,11 @@ input {
   margin-top: 20px;
   padding-top: 18px;
   border-top: 1px solid var(--border);
+}
+
+.sub-block.compact {
+  margin-top: 16px;
+  padding-top: 14px;
 }
 
 .sub-label-row {
@@ -983,6 +1083,12 @@ input {
   margin-top: 14px;
 }
 
+.secondary-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
 .btn-primary-line {
   width: 100%;
   display: inline-flex;
@@ -1010,12 +1116,12 @@ input {
 
 .btn-secondary-ghost {
   width: 100%;
-  padding: 11px 16px;
+  padding: 10px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.16s ease;
@@ -1149,8 +1255,16 @@ input {
     justify-content: flex-start;
   }
 
+  .car-picker-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .btn-inline-share {
+    grid-column: 1 / -1;
+  }
+
   .vehicle-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .package-grid {
