@@ -1,0 +1,1545 @@
+/* ==========================================================================
+   曜石車藝 Studio — 精品暗黑單一金屬色階（v4 專家精修版）
+   全暗色系 color-scheme: dark｜零白捲軸｜零白方塊｜零斷行失衡
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg: #090b10;
+  --bg-elevated: #11141c;
+  --bg-card: #141821;
+  --bg-card-hover: #191e2a;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f3f5f8;
+  --text-secondary: #a2aab8;
+  --text-muted: #6e7787;
+  --gold: #d4b483;
+  --gold-bright: #e4caa0;
+  --gold-soft: rgba(212, 180, 131, 0.12);
+  --gold-strong: rgba(212, 180, 131, 0.2);
+  --gold-border: rgba(212, 180, 131, 0.44);
+  --line-green: #06c755;
+  --line-green-hover: #05b34c;
+  --ok: #5cd69a;
+  --warn: #e5b869;
+  --danger: #f07b7b;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.38);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 全站自訂深色細捲軸（徹底杜絕 Windows 純白原生捲軸） */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 180, 131, 0.32) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(212, 180, 131, 0.28);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 180, 131, 0.5);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 85% 45% at 50% -10%, rgba(212, 180, 131, 0.09), transparent 62%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.page-wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 104px;
+}
+
+/* ==================== 頂部品牌列 ==================== */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #e5cca3, #9e7c49);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px rgba(212, 180, 131, 0.18);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(9, 11, 16, 0.65);
+  transform: rotate(45deg);
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-name {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.demo-badge {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.brand-tagline {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.trust-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.trust-pill {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ==================== 導言區 ==================== */
+.hero-intro {
+  padding: 28px 0 26px;
+  max-width: 760px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.hero-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.38rem, 2.7vw, 2.08rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.hero-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  max-width: 62ch;
+}
+
+/* ==================== 主雙欄架構 ==================== */
+.layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.steps-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.step-card,
+.quote-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.quote-card {
+  background: linear-gradient(180deg, #161b26 0%, #11151e 100%);
+  border-color: var(--border-strong);
+}
+
+.step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.step-header.compact-header {
+  margin-bottom: 14px;
+}
+
+.step-header-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.step-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.step-num-gold {
+  color: var(--gold);
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+}
+
+.step-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+
+.step-desc {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.btn-subtle-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.btn-subtle-link:hover {
+  background: var(--gold-strong);
+  color: var(--gold-bright);
+}
+
+/* ==================== Step 1: 廠牌車款自訂可搜尋 Combobox ==================== */
+.car-picker-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.combobox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.2;
+}
+
+.combobox-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.combobox-control:hover {
+  border-color: rgba(212, 180, 131, 0.55);
+  background: #151923;
+}
+
+.combobox.is-open .combobox-control,
+.combobox-control:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 180, 131, 0.16);
+  background: #151923;
+}
+
+.combobox-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0 60px 0 14px;
+  outline: none;
+  text-overflow: ellipsis;
+}
+
+.combobox-input::placeholder {
+  color: var(--text-muted);
+}
+
+.combobox-clear {
+  position: absolute;
+  right: 34px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.combobox-clear:hover {
+  background: var(--gold-strong);
+  color: var(--text);
+}
+
+.combobox-caret {
+  position: absolute;
+  right: 6px;
+  width: 26px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.combobox-caret svg {
+  transition: transform 0.18s ease;
+}
+
+.combobox.is-open .combobox-caret svg {
+  transform: rotate(180deg);
+}
+
+.combobox-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 90;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gold-border);
+  background: #121620;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72);
+}
+
+.combobox-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 0.87rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.combobox-option:hover {
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+}
+
+.combobox-option.is-selected {
+  background: var(--gold-strong);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.opt-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opt-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.combobox-option:hover .opt-meta,
+.combobox-option.is-selected .opt-meta {
+  color: var(--gold);
+}
+
+.combobox-empty {
+  padding: 14px 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* 單一香檳金語系對應提示 */
+.mapped-pill-row {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(212, 180, 131, 0.28);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--gold-bright);
+}
+
+.mapped-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ==================== Step 1: 4 級距卡片（嚴格等高與底線對齊） ==================== */
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vehicle-btn {
+  text-align: left;
+  padding: 13px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.vehicle-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.vehicle-btn.is-selected {
+  border-color: var(--gold-border);
+  background: linear-gradient(180deg, rgba(212, 180, 131, 0.13), rgba(212, 180, 131, 0.04));
+  box-shadow: inset 0 0 0 1px rgba(212, 180, 131, 0.16);
+}
+
+.vehicle-code {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.vehicle-btn.is-selected .vehicle-code {
+  color: var(--gold);
+}
+
+.vehicle-name {
+  margin-top: 3px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.vehicle-examples {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vehicle-mult {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vehicle-btn.is-selected .vehicle-mult {
+  color: var(--gold);
+}
+
+/* ==================== Step 2: 套餐卡片（統一香檳金語系） ==================== */
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pkg-btn {
+  text-align: left;
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pkg-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.pkg-btn:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.pkg-btn.is-selected {
+  border-color: var(--gold-border);
+  background: linear-gradient(180deg, rgba(212, 180, 131, 0.13), rgba(212, 180, 131, 0.04));
+  box-shadow: inset 0 0 0 1px rgba(212, 180, 131, 0.16);
+}
+
+.pkg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pkg-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.pkg-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pkg-btn.is-selected .pkg-tag {
+  color: var(--gold-bright);
+  background: var(--gold-strong);
+}
+
+.pkg-desc {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+}
+
+/* ==================== 子區塊 ==================== */
+.sub-block {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.sub-block.compact {
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+.sub-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sub-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.sub-label-row .sub-label {
+  margin-bottom: 0;
+}
+
+.sub-value {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.segmented {
+  display: grid;
+  gap: 8px;
+}
+
+.segmented.seg-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.segmented.seg-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.seg-btn {
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.seg-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.seg-btn.is-selected {
+  border-color: var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+}
+
+/* 升級版：改色膜展間質感色卡（含亮面／消光／緞面光澤模擬＋明確色名） */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.swatch-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.swatch-card:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.swatch-card.is-selected {
+  border-color: var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--text);
+}
+
+.swatch-chip {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--swatch-color);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.22);
+}
+
+/* 亮面鏡面斜反光 */
+.swatch-chip[data-finish="gloss"]::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.08) 42%, transparent 52%);
+}
+
+/* 消光柔和絲絨感 */
+.swatch-chip[data-finish="matte"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.16));
+}
+
+/* 金屬緞面絲光漸層 */
+.swatch-chip[data-finish="satin"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, transparent 48%, rgba(255, 255, 255, 0.16) 100%);
+}
+
+/* 6 大部位開關 */
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.part-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.part-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.part-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.part-chip.is-selected {
+  border-color: var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--text);
+}
+
+.part-chip.is-selected .part-dot {
+  background: var(--gold);
+}
+
+.inline-tip {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.79rem;
+  color: var(--warn);
+  background: rgba(229, 184, 105, 0.08);
+  border: 1px solid rgba(229, 184, 105, 0.26);
+}
+
+/* ==================== Step 3: 等級與客製暗色加購勾選 ==================== */
+.grade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.grade-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.grade-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.grade-card.is-selected {
+  border-color: var(--gold-border);
+  background: linear-gradient(90deg, rgba(212, 180, 131, 0.13), rgba(212, 180, 131, 0.03));
+}
+
+.grade-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grade-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.grade-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.grade-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.grade-warranty {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.grade-card.is-selected .grade-warranty {
+  color: var(--gold);
+}
+
+/* 加購項目：全面使用暗色客製 checkbox，絕不漏出純白原生方塊 */
+.addon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.addon-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.addon-row:hover {
+  border-color: var(--border-strong);
+}
+
+.addon-row.is-checked {
+  border-color: var(--gold-border);
+  background: rgba(212, 180, 131, 0.08);
+}
+
+.addon-row input[type="checkbox"],
+.privacy-check input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.custom-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  background: #0d1017;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+input[type="checkbox"]:checked + .custom-checkbox {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+input[type="checkbox"]:checked + .custom-checkbox::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid #090b10;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+input[type="checkbox"]:focus-visible + .custom-checkbox {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.addon-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.addon-name {
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.addon-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.addon-price {
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 右欄：即時估價單 ==================== */
+.price-hero {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(212, 180, 131, 0.12), rgba(9, 11, 16, 0.55));
+  border: 1px solid var(--gold-border);
+  margin-bottom: 14px;
+}
+
+.price-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.price-caption {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.warranty-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  background: var(--gold-strong);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* 嚴格單行顯示價格區間，避免拆成兩行破壞氣勢 */
+.price-range {
+  margin: 10px 0 11px;
+  font-size: clamp(1.32rem, 2.15vw, 1.88rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1.15;
+}
+
+.price-sub-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.meta-chip {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* 選配摘要列（改善中文斷詞與間距） */
+.receipt-list {
+  margin: 0 0 14px;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.81rem;
+}
+
+.receipt-row dt {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.receipt-row dd {
+  margin: 0;
+  color: var(--text);
+  text-align: right;
+  font-weight: 500;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 折疊明細 */
+.detail-accordion {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.accordion-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-summary svg {
+  color: var(--text-secondary);
+  transition: transform 0.18s ease;
+}
+
+.detail-accordion[open] .accordion-summary svg {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  padding: 0 13px 13px;
+  border-top: 1px solid var(--border);
+}
+
+.inc-exc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.inc-title,
+.exc-title {
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.inc-title {
+  color: var(--ok);
+}
+
+.exc-title {
+  color: var(--warn);
+}
+
+.check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.check-list.is-inc li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.check-list.is-exc li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--warn);
+  font-weight: 700;
+}
+
+.summary-preview {
+  margin: 10px 0 0;
+  padding: 11px;
+  border-radius: 8px;
+  background: #090b10;
+  border: 1px solid var(--border);
+  color: #cdd4e0;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.legal-note {
+  margin-top: 10px;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.disclaimer-box {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.75rem;
+  line-height: 1.52;
+  color: var(--text-secondary);
+}
+
+.disclaimer-box strong {
+  color: var(--text);
+}
+
+/* 個資同意勾選 */
+.privacy-check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.privacy-check .custom-checkbox {
+  margin-top: 2px;
+}
+
+.privacy-text {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.privacy-error {
+  margin: 0 0 10px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.is-shake {
+  animation: shake 0.28s ease 2;
+  border-color: rgba(240, 123, 123, 0.7);
+}
+
+/* CTA */
+.cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.secondary-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-primary-line {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--line-green);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.12s ease;
+}
+
+.btn-primary-line:hover {
+  background: var(--line-green-hover);
+}
+
+.btn-primary-line:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary-ghost {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-secondary-ghost:hover {
+  color: var(--text);
+  border-color: var(--gold-border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.cta-note {
+  margin: 9px 0 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
+
+.footer-sub {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+/* 手機底部浮動價格列（滑至 Step 04 時平滑收合） */
+.mobile-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 18px calc(11px + env(safe-area-inset-bottom));
+  background: rgba(9, 11, 16, 0.94);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border-strong);
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.mobile-sticky-bar.is-dismissed {
+  transform: translateY(105%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sticky-label {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.sticky-price {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sticky-cta {
+  text-decoration: none;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #090b10;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  z-index: 100;
+  max-width: min(92vw, 440px);
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #1a202d;
+  border: 1px solid var(--gold-border);
+  color: var(--text);
+  font-size: 0.83rem;
+  font-weight: 500;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+
+/* ==================== Desktop RWD ==================== */
+@media (min-width: 960px) {
+  .page-wrap {
+    padding: 32px 28px 60px;
+  }
+
+  .layout-grid {
+    grid-template-columns: minmax(0, 1.32fr) minmax(370px, 0.88fr);
+    gap: 26px;
+  }
+
+  .summary-col {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .mobile-sticky-bar {
+    display: none;
+  }
+
+  .toast {
+    bottom: 28px;
+  }
+}
+
+/* ==================== Mobile RWD（390px 實機精修） ==================== */
+@media (max-width: 720px) {
+  .page-wrap {
+    padding: 16px 14px 96px;
+  }
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+
+  .trust-pills {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .trust-pill {
+    font-size: 0.7rem;
+    padding: 4px 9px;
+  }
+
+  .hero-intro {
+    padding: 18px 0 18px;
+  }
+
+  /* 手機版改為 100% 上下堆疊，徹底避免 Mercedes-Benz 截字 */
+  .car-picker-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .vehicle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .package-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .swatch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .parts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .addon-row {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+
+  .addon-row .custom-checkbox {
+    margin-top: 2px;
+  }
+
+  .addon-price {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 3px;
+  }
+
+  .step-card,
+  .quote-card {
+    padding: 17px 15px;
+  }
+
+  .price-range {
+    font-size: 1.48rem;
+  }
+}
