@@ -1,0 +1,1178 @@
+/* ==========================================================================
+   曜石車藝 Studio — 極簡精品風・透明區間線上初估頁（選項 A：純排版質感版）
+   設計原則：留白、字級層次、克制配色、零廉價圖形、手機優先
+   ========================================================================== */
+
+:root {
+  --bg: #0b0d12;
+  --bg-elevated: #12151d;
+  --bg-card: #151923;
+  --bg-card-hover: #1a1f2c;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f3f5f8;
+  --text-secondary: #a2aab8;
+  --text-muted: #6f7887;
+  --gold: #d4b483;
+  --gold-soft: rgba(212, 180, 131, 0.14);
+  --gold-border: rgba(212, 180, 131, 0.42);
+  --cyan: #67d4ef;
+  --cyan-soft: rgba(103, 212, 239, 0.12);
+  --cyan-border: rgba(103, 212, 239, 0.4);
+  --line-green: #06c755;
+  --line-green-hover: #05b34c;
+  --ok: #5cd69a;
+  --warn: #e5b869;
+  --danger: #f07b7b;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.36);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(212, 180, 131, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 100% 10%, rgba(103, 212, 239, 0.05), transparent 55%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.page-wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 108px;
+}
+
+/* ==================== 頂部品牌列 ==================== */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #e2c89c, #a4824f);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 22px rgba(212, 180, 131, 0.2);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(11, 13, 18, 0.65);
+  transform: rotate(45deg);
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.brand-name {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.demo-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.brand-tagline {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.trust-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.trust-pill {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ==================== 導言區 ==================== */
+.hero-intro {
+  padding: 36px 0 32px;
+  max-width: 720px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+.hero-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  max-width: 60ch;
+}
+
+/* ==================== 主雙欄架構 ==================== */
+.layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.steps-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.step-card,
+.quote-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.quote-card {
+  background: linear-gradient(180deg, #171c28 0%, #12161f 100%);
+  border-color: var(--border-strong);
+}
+
+.step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.step-num-gold {
+  color: var(--gold);
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+}
+
+.step-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.step-desc {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* ==================== Step 1: 車型級距卡片 ==================== */
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vehicle-btn {
+  text-align: left;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vehicle-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.vehicle-btn.is-selected {
+  border-color: var(--gold-border);
+  background: linear-gradient(180deg, rgba(212, 180, 131, 0.12), rgba(212, 180, 131, 0.04));
+  box-shadow: inset 0 0 0 1px rgba(212, 180, 131, 0.18);
+}
+
+.vehicle-code {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.vehicle-btn.is-selected .vehicle-code {
+  color: var(--gold);
+}
+
+.vehicle-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.vehicle-examples {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.vehicle-mult {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.vehicle-btn.is-selected .vehicle-mult {
+  color: var(--gold);
+}
+
+/* ==================== Step 2: 套餐卡片 ==================== */
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pkg-btn {
+  text-align: left;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pkg-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.pkg-btn:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.pkg-btn.is-selected {
+  border-color: var(--gold-border);
+  background: linear-gradient(180deg, rgba(212, 180, 131, 0.12), rgba(212, 180, 131, 0.04));
+}
+
+.pkg-btn.is-selected[data-service="ppf"] {
+  border-color: var(--cyan-border);
+  background: linear-gradient(180deg, rgba(103, 212, 239, 0.11), rgba(103, 212, 239, 0.03));
+}
+
+.pkg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pkg-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.pkg-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pkg-btn.is-selected .pkg-tag {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.pkg-btn.is-selected[data-service="ppf"] .pkg-tag {
+  color: var(--cyan);
+  background: var(--cyan-soft);
+}
+
+.pkg-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* ==================== 子區塊 ==================== */
+.sub-block {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.sub-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sub-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.sub-label-row .sub-label {
+  margin-bottom: 0;
+}
+
+.sub-value {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.seg-btn {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.seg-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.seg-btn.is-selected {
+  border-color: var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--text);
+}
+
+/* 改色膜色票 */
+.swatch-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.swatch-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--swatch-color);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.swatch-btn:hover {
+  transform: scale(1.06);
+}
+
+.swatch-btn.is-selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 180, 131, 0.28);
+  transform: scale(1.08);
+}
+
+/* 6 大部位開關 */
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.part-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.part-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.part-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.part-chip.is-selected {
+  border-color: var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--text);
+}
+
+.part-chip.is-selected .part-dot {
+  background: var(--gold);
+}
+
+.part-chip.is-selected[data-service="ppf"] {
+  border-color: var(--cyan-border);
+  background: var(--cyan-soft);
+}
+
+.part-chip.is-selected[data-service="ppf"] .part-dot {
+  background: var(--cyan);
+}
+
+.inline-tip {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--warn);
+  background: rgba(229, 184, 105, 0.08);
+  border: 1px solid rgba(229, 184, 105, 0.26);
+}
+
+/* ==================== Step 3: 等級與加購 ==================== */
+.grade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grade-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.grade-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.grade-card.is-selected {
+  border-color: var(--gold-border);
+  background: linear-gradient(90deg, rgba(212, 180, 131, 0.12), rgba(212, 180, 131, 0.03));
+}
+
+.grade-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grade-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.grade-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.grade-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+}
+
+.grade-warranty {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.grade-card.is-selected .grade-warranty {
+  color: var(--gold);
+}
+
+/* 加購項目 */
+.addon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.addon-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.addon-row:hover {
+  border-color: var(--border-strong);
+}
+
+.addon-row.is-checked {
+  border-color: var(--gold-border);
+  background: rgba(212, 180, 131, 0.07);
+}
+
+.addon-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+  cursor: pointer;
+  margin: 0;
+}
+
+.addon-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.addon-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.addon-desc {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.addon-price {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* ==================== 右欄：即時估價單 ==================== */
+.price-hero {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(212, 180, 131, 0.1), rgba(11, 13, 18, 0.5));
+  border: 1px solid var(--gold-border);
+  margin-bottom: 18px;
+}
+
+.price-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.price-caption {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.warranty-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
+  background: rgba(212, 180, 131, 0.16);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.price-range {
+  margin: 10px 0 12px;
+  font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-sub-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meta-chip {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* 選配摘要列 */
+.receipt-list {
+  margin: 0 0 16px;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+.receipt-row dt {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.receipt-row dd {
+  margin: 0;
+  color: var(--text);
+  text-align: right;
+  font-weight: 500;
+}
+
+/* 折疊明細 */
+.detail-accordion {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.accordion-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-summary svg {
+  color: var(--text-secondary);
+  transition: transform 0.18s ease;
+}
+
+.detail-accordion[open] .accordion-summary svg {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.inc-exc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding-top: 12px;
+}
+
+.inc-title,
+.exc-title {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.inc-title {
+  color: var(--ok);
+}
+
+.exc-title {
+  color: var(--warn);
+}
+
+.check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.check-list.is-inc li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.check-list.is-exc li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--warn);
+  font-weight: 700;
+}
+
+.summary-preview {
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #0b0d12;
+  border: 1px solid var(--border);
+  color: #cdd4e0;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.legal-note {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.disclaimer-box {
+  margin: 14px 0;
+  padding: 12px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.77rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.disclaimer-box strong {
+  color: var(--text);
+}
+
+/* 個資同意勾選 */
+.privacy-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.privacy-check input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.privacy-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.privacy-check input:checked + .privacy-box {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.privacy-check input:checked + .privacy-box::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid #0b0d12;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.privacy-check input:focus-visible + .privacy-box {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.privacy-text {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.privacy-error {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.is-shake {
+  animation: shake 0.28s ease 2;
+  border-color: rgba(240, 123, 123, 0.7);
+}
+
+/* CTA */
+.cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.btn-primary-line {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--line-green);
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.12s ease;
+}
+
+.btn-primary-line:hover {
+  background: var(--line-green-hover);
+}
+
+.btn-primary-line:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary-ghost {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-secondary-ghost:hover {
+  color: var(--text);
+  border-color: var(--gold-border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.cta-note {
+  margin: 10px 0 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
+
+.footer-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* 手機底部浮動價格列 */
+.mobile-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(11, 13, 18, 0.92);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border-strong);
+}
+
+.sticky-label {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.sticky-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.sticky-cta {
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #0b0d12;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: min(92vw, 440px);
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #1e2432;
+  border: 1px solid var(--gold-border);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 500;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+/* ==================== Desktop RWD ==================== */
+@media (min-width: 960px) {
+  .page-wrap {
+    padding: 36px 28px 64px;
+  }
+
+  .layout-grid {
+    grid-template-columns: minmax(0, 1.32fr) minmax(360px, 0.88fr);
+    gap: 28px;
+  }
+
+  .summary-col {
+    position: sticky;
+    top: 24px;
+  }
+
+  .mobile-sticky-bar {
+    display: none;
+  }
+
+  .toast {
+    bottom: 28px;
+  }
+}
+
+/* ==================== Mobile RWD ==================== */
+@media (max-width: 720px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trust-pills {
+    justify-content: flex-start;
+  }
+
+  .vehicle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .package-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .parts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .addon-row {
+    grid-template-columns: auto 1fr;
+  }
+
+  .addon-price {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 2px;
+  }
+
+  .step-card,
+  .quote-card {
+    padding: 18px;
+  }
+}
