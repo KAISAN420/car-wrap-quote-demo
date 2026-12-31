@@ -14,7 +14,7 @@
 
   <!--
     =========================================================================
-    DEMO_CONFIG（5 分鐘快速換皮設定區 — 完全對齊 SPEC.md v1.0）
+    DEMO_CONFIG（5 分鐘快速換皮設定區）
     修改下方欄位即可切換為任一包膜／鍍膜店的線上初估頁
     =========================================================================
   -->
@@ -49,34 +49,64 @@
       </div>
 
       <div class="trust-pills" aria-label="服務特色">
-        <span class="trust-pill">透明價格區間</span>
-        <span class="trust-pill">含／不含事先載明</span>
+        <span class="trust-pill">選車款免猜級距</span>
+        <span class="trust-pill">可複選加購總計</span>
         <span class="trust-pill">一鍵帶摘要進 LINE</span>
       </div>
     </header>
 
     <!-- 精簡導言 -->
     <section class="hero-intro">
-      <p class="eyebrow">30 秒線上初估・免留電話・不強迫推銷</p>
-      <h2 class="hero-title">不用私訊等半天，先看懂預算區間與施工範圍</h2>
+      <p class="eyebrow">30 秒專業查價・免留電話・不強迫推銷</p>
+      <h2 class="hero-title">選愛車廠牌型號，立即看懂預算區間與施工明細</h2>
       <p class="hero-desc">
-        依您的車型級距、施作項目與膜料等級即時試算參考區間。確認方向後一鍵將需求摘要帶入 LINE，補傳實車照片即可更快安排檔期。
+        不用自己判斷車身大小，直接選取廠牌與車款即可自動對應級距；支援多項加購即時加總，確認後可一鍵複製連結轉傳討論，或直接帶入 LINE 預約評估。
       </p>
     </section>
 
     <!-- 主內容雙欄：左 3 步驟選配 / 右 Sticky 即時估價單 -->
     <main class="layout-grid">
       <div class="steps-col">
-        <!-- Step 01：選擇車型級距 -->
+        <!-- Step 01：選擇愛車廠牌型號（自動對應 4 級距） -->
         <section class="step-card" id="step-vehicle" aria-labelledby="heading-vehicle">
           <div class="step-header">
             <span class="step-num">01</span>
             <div>
-              <h3 id="heading-vehicle" class="step-title">選擇車型級距</h3>
-              <p class="step-desc">依車身尺寸與施工面積估算，實際特殊車型以現場評估為準</p>
+              <h3 id="heading-vehicle" class="step-title">選擇愛車廠牌與車款</h3>
+              <p class="step-desc">選擇後將自動對應施工級距，無需自行判斷車體大小</p>
             </div>
           </div>
-          <div class="vehicle-grid" id="vehicle-options" role="radiogroup" aria-label="車型級距"></div>
+
+          <div class="car-picker-row">
+            <div class="field-group">
+              <label for="brand-select" class="field-label">廠牌</label>
+              <select id="brand-select" class="styled-select" aria-label="選擇汽車廠牌"></select>
+            </div>
+            <div class="field-group">
+              <label for="model-select" class="field-label">車款型號</label>
+              <select id="model-select" class="styled-select" aria-label="選擇汽車車款"></select>
+            </div>
+            <button type="button" id="btn-share-top" class="btn-inline-share" title="複製目前車款與方案的試算連結">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              <span>複製連結</span>
+            </button>
+          </div>
+
+          <div class="mapped-pill-row" id="mapped-pill-row">
+            <span class="mapped-dot" aria-hidden="true"></span>
+            <span id="mapped-status-text">已自動對應：房車／跑車（基準價格 ×1.00）</span>
+          </div>
+
+          <div class="sub-block compact">
+            <div class="sub-label-row">
+              <span class="sub-label">找不到您的車款？直接點選車體級距</span>
+              <span class="sub-value" id="tier-count-hint">共 4 級距</span>
+            </div>
+            <div class="vehicle-grid" id="vehicle-options" role="radiogroup" aria-label="車型級距"></div>
+          </div>
         </section>
 
         <!-- Step 02：套餐與施作部位 -->
@@ -128,14 +158,14 @@
             <span class="step-num">03</span>
             <div>
               <h3 id="heading-grade" class="step-title">膜料等級與車況加購</h3>
-              <p class="step-desc">清楚標示保固差異與常見前置處理項目，避免現場加價爭議</p>
+              <p class="step-desc">支援複選加購即時加總，事先列明前置處理避免現場加價爭議</p>
             </div>
           </div>
 
           <div class="grade-list" id="grade-options" role="radiogroup" aria-label="膜料與保固等級"></div>
 
           <div class="sub-block">
-            <div class="sub-label">前置處理加購（選填）</div>
+            <div class="sub-label">常見單項加購與前置處理（可複選）</div>
             <div class="addon-list" id="addon-options"></div>
           </div>
         </section>
@@ -156,7 +186,7 @@
           <div class="price-hero">
             <div class="price-meta-top">
               <span class="price-caption" id="quote-package-label">迎風面透明 PPF・主流高 CP</span>
-              <span class="warranty-pill" id="quote-warranty-pill">3 年保固</span>
+              <span class="warranty-pill" id="quote-warranty-pill">保固 3 年</span>
             </div>
             <div class="price-range" id="quote-price-range">NT$—</div>
             <div class="price-sub-row">
@@ -168,8 +198,8 @@
           <!-- 選配重點一覽 -->
           <dl class="receipt-list" id="receipt-list">
             <div class="receipt-row">
-              <dt>車型級距</dt>
-              <dd id="summary-vehicle">一般房車</dd>
+              <dt>愛車資訊</dt>
+              <dd id="summary-vehicle">房車／跑車</dd>
             </div>
             <div class="receipt-row">
               <dt>外觀設定</dt>
@@ -266,9 +296,14 @@
               </svg>
               <span>複製摘要並開啟 LINE 預約評估</span>
             </button>
-            <button type="button" id="btn-copy-only" class="btn-secondary-ghost">
-              僅複製報價摘要
-            </button>
+            <div class="secondary-cta-row">
+              <button type="button" id="btn-copy-link" class="btn-secondary-ghost">
+                複製這組試算連結
+              </button>
+              <button type="button" id="btn-copy-only" class="btn-secondary-ghost">
+                僅複製文字摘要
+              </button>
+            </div>
           </div>
           <p class="cta-note">
             建議傳送時順便附上車頭／車側 2–3 張實車照片，方便師傅更精準回覆排程與實價。
