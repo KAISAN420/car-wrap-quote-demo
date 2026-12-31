@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 
   <!--
     =========================================================================
@@ -78,21 +78,64 @@
           </div>
 
           <div class="car-picker-row">
-            <div class="field-group">
-              <label for="brand-select" class="field-label">廠牌</label>
-              <select id="brand-select" class="styled-select" aria-label="選擇汽車廠牌"></select>
+            <!-- 廠牌：自訂深色可搜尋下拉 -->
+            <div class="combobox" id="brand-combobox">
+              <label for="brand-input" class="field-label">廠牌</label>
+              <div class="combobox-control">
+                <input
+                  id="brand-input"
+                  class="combobox-input"
+                  type="text"
+                  placeholder="選擇或搜尋廠牌"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-controls="brand-listbox"
+                />
+                <button type="button" id="brand-clear" class="combobox-clear" aria-label="清除廠牌" hidden>×</button>
+                <button type="button" id="brand-toggle" class="combobox-caret" aria-label="展開廠牌選單">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6"/>
+                  </svg>
+                </button>
+              </div>
+              <ul id="brand-listbox" class="combobox-menu" role="listbox" hidden></ul>
             </div>
-            <div class="field-group">
-              <label for="model-select" class="field-label">車款型號</label>
-              <select id="model-select" class="styled-select" aria-label="選擇汽車車款"></select>
+
+            <!-- 車款：自訂深色可搜尋下拉（未選廠牌也能直接搜尋熱門車款！） -->
+            <div class="combobox" id="model-combobox">
+              <label for="model-input" class="field-label">車款型號</label>
+              <div class="combobox-control">
+                <input
+                  id="model-input"
+                  class="combobox-input"
+                  type="text"
+                  placeholder="選擇或搜尋車款"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-controls="model-listbox"
+                />
+                <button type="button" id="model-clear" class="combobox-clear" aria-label="清除車款" hidden>×</button>
+                <button type="button" id="model-toggle" class="combobox-caret" aria-label="展開車款選單">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6"/>
+                  </svg>
+                </button>
+              </div>
+              <ul id="model-listbox" class="combobox-menu" role="listbox" hidden></ul>
             </div>
-            <button type="button" id="btn-share-top" class="btn-inline-share" title="複製目前車款與方案的試算連結">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-              </svg>
-              <span>複製連結</span>
-            </button>
+
+            <div class="share-col">
+              <span class="field-label field-label-spacer" aria-hidden="true">&nbsp;</span>
+              <button type="button" id="btn-share-top" class="btn-inline-share" title="複製目前車款與方案的試算連結">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+                <span>複製連結</span>
+              </button>
+            </div>
           </div>
 
           <div class="mapped-pill-row" id="mapped-pill-row">
@@ -330,6 +373,6 @@
   <!-- Toast 提示 -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=3"></script>
 </body>
 </html>
