@@ -1,6 +1,6 @@
 /**
- * 曜石車藝 Studio — 極簡精品風・透明區間線上初估頁（選項 A）
- * 所有價格、保固、含／不含明細與條款皆對齊 SPEC.md v1.0
+ * 曜石車藝 Studio — 極簡精品風・專業車款查價與透明區間初估頁
+ * 結合：廠牌車款自動對應 4 級距 ＋ 可分享 URL 試算連結 ＋ 複選加購總計 ＋ 一鍵帶摘要進 LINE
  */
 
 const DEMO_CONFIG = Object.assign(
@@ -19,28 +19,119 @@ const DEMO_CONFIG = Object.assign(
   window.DEMO_CONFIG || {}
 );
 
-/* ==================== SPEC.md v1.0 核心價格矩陣與文案 ==================== */
+/* ==================== 台灣熱門廠牌與車款資料庫（自動對應 4 級距） ==================== */
+const CAR_CATALOG = {
+  Toyota: [
+    { model: "Yaris / Yaris Cross", tier: "small" },
+    { model: "Corolla Altis", tier: "sedan" },
+    { model: "Camry", tier: "sedan" },
+    { model: "GR86", tier: "sedan" },
+    { model: "Corolla Cross", tier: "suv" },
+    { model: "RAV4", tier: "suv" },
+    { model: "Alphard", tier: "mpv" },
+    { model: "Sienna", tier: "mpv" },
+  ],
+  Tesla: [
+    { model: "Model 3", tier: "sedan" },
+    { model: "Model S", tier: "sedan" },
+    { model: "Model Y", tier: "suv" },
+    { model: "Model X", tier: "mpv" },
+  ],
+  "Mercedes-Benz": [
+    { model: "A-Class / B-Class", tier: "small" },
+    { model: "C-Class", tier: "sedan" },
+    { model: "E-Class / S-Class", tier: "sedan" },
+    { model: "GLA / GLB", tier: "suv" },
+    { model: "GLC / GLE", tier: "suv" },
+    { model: "G-Class / V-Class", tier: "mpv" },
+  ],
+  BMW: [
+    { model: "1 Series / 2 Series", tier: "small" },
+    { model: "3 Series / 4 Series", tier: "sedan" },
+    { model: "5 Series / i5", tier: "sedan" },
+    { model: "X1 / X3 / iX1", tier: "suv" },
+    { model: "X5 / X6 / iX", tier: "suv" },
+    { model: "X7", tier: "mpv" },
+  ],
+  Lexus: [
+    { model: "LBX / UX", tier: "small" },
+    { model: "IS / ES", tier: "sedan" },
+    { model: "NX / RX", tier: "suv" },
+    { model: "LM", tier: "mpv" },
+  ],
+  Porsche: [
+    { model: "718 Cayman / Boxster", tier: "sedan" },
+    { model: "911", tier: "sedan" },
+    { model: "Taycan", tier: "sedan" },
+    { model: "Macan", tier: "suv" },
+    { model: "Cayenne", tier: "suv" },
+  ],
+  Audi: [
+    { model: "A1 / A3", tier: "small" },
+    { model: "A4 / A5 / A6", tier: "sedan" },
+    { model: "Q2 / Q3", tier: "suv" },
+    { model: "Q5 / Q7 / Q8 e-tron", tier: "suv" },
+  ],
+  Mazda: [
+    { model: "Mazda2 / Mazda3", tier: "small" },
+    { model: "CX-30", tier: "suv" },
+    { model: "CX-5 / CX-60", tier: "suv" },
+    { model: "CX-90", tier: "mpv" },
+  ],
+  Honda: [
+    { model: "Fit", tier: "small" },
+    { model: "Civic", tier: "sedan" },
+    { model: "HR-V / CR-V", tier: "suv" },
+    { model: "Odyssey", tier: "mpv" },
+  ],
+  Volkswagen: [
+    { model: "Polo / Golf", tier: "small" },
+    { model: "Arteon / Passat", tier: "sedan" },
+    { model: "T-Roc / Tiguan", tier: "suv" },
+    { model: "Multivan / ID.Buzz", tier: "mpv" },
+  ],
+  Volvo: [
+    { model: "EX30", tier: "small" },
+    { model: "S60 / S90", tier: "sedan" },
+    { model: "XC40 / XC60", tier: "suv" },
+    { model: "XC90", tier: "mpv" },
+  ],
+  "Land Rover / Kia / 其他": [
+    { model: "Mini Cooper /掀背小車", tier: "small" },
+    { model: "其他房車／雙門跑車", tier: "sedan" },
+    { model: "Kia EV6 / Sportage / Defender", tier: "suv" },
+    { model: "Kia Carnival / 大型 MPV / 皮卡", tier: "mpv" },
+  ],
+};
+
+/* ==================== 價格矩陣（4 級距參考行情） ==================== */
 const PRICING_SPEC = {
   packageRoundingUnit: 1000,
   customPartRoundingUnit: 500,
   carTypes: {
+    small: {
+      label: "小型車",
+      labelEn: "Compact",
+      examples: "Yaris / Golf / Fit",
+      multiplier: 0.92,
+    },
     sedan: {
-      label: "一般房車",
-      labelEn: "Sedan",
-      examples: "Altis / Model 3 / 3 Series",
+      label: "房車／跑車",
+      labelEn: "Sedan / Coupe",
+      examples: "Altis / Model 3 / 911",
       multiplier: 1.0,
     },
     suv: {
-      label: "中型休旅",
+      label: "SUV 休旅",
       labelEn: "SUV",
       examples: "RAV4 / Model Y / GLC",
       multiplier: 1.18,
     },
-    coupe: {
-      label: "雙門跑車",
-      labelEn: "Coupe",
-      examples: "Mustang / 4 Series / 911",
-      multiplier: 1.12,
+    mpv: {
+      label: "大型 MPV",
+      labelEn: "Large MPV",
+      examples: "Alphard / LM / Carnival",
+      multiplier: 1.32,
     },
   },
   parts: {
@@ -244,14 +335,37 @@ const PRICING_SPEC = {
     },
   },
   addOns: {
+    front_glass_coat: {
+      label: "前擋玻璃鍍膜（含除油膜）",
+      desc: "清除油膜水垢並施作長效潑水塗層，提升雨天視線",
+      extraDays: "可併工施作",
+      priceByCarType: {
+        small: [1800, 2200],
+        sedan: [1800, 2500],
+        suv: [2000, 2600],
+        mpv: [2200, 2800],
+      },
+    },
+    interior_coat: {
+      label: "內裝環保材質防護塗料",
+      desc: "延緩日曬氧化與塑件出油，方便日常清潔",
+      extraDays: "可併工施作",
+      priceByCarType: {
+        small: [5000, 6000],
+        sedan: [5500, 6500],
+        suv: [6500, 7500],
+        mpv: [7000, 8500],
+      },
+    },
     old_film_removal: {
       label: "舊膜拆除／殘膠清潔",
       desc: "若舊膜已嚴重粉化、龜裂或屬劣質膠，工時與費用須現場另估",
       extraDays: "＋1–2 天",
       priceByCarType: {
+        small: [7000, 13000],
         sedan: [8000, 15000],
         suv: [10000, 18000],
-        coupe: [9000, 16000],
+        mpv: [11000, 20000],
       },
     },
     heavy_polish: {
@@ -259,9 +373,10 @@ const PRICING_SPEC = {
       desc: "含多階段鏡面修正；已見底漆之深層刮傷無法完全消除",
       extraDays: "＋0.5–1 天",
       priceByCarType: {
+        small: [5500, 9000],
         sedan: [6000, 10000],
         suv: [7500, 12000],
-        coupe: [6500, 11000],
+        mpv: [8500, 13500],
       },
     },
   },
@@ -340,9 +455,11 @@ export function calculateQuote(state) {
   for (const [key, addon] of Object.entries(PRICING_SPEC.addOns)) {
     if (state.addOns.has(key)) {
       const range = addon.priceByCarType[state.vehicle] || addon.priceByCarType.sedan;
-      min += roundTo(range[0] * mult, 500);
-      max += roundTo(range[1] * mult, 500);
-      extraDaysList.push(addon.extraDays);
+      min += roundTo(range[0] * mult, 100);
+      max += roundTo(range[1] * mult, 100);
+      if (addon.extraDays && !addon.extraDays.includes("併工")) {
+        extraDaysList.push(addon.extraDays);
+      }
       activeAddOns.push(addon.label);
     }
   }
@@ -369,12 +486,14 @@ export function calculateQuote(state) {
   };
 }
 
-/* ==================== 狀態管理 ==================== */
+/* ==================== 狀態管理與 URL Hash 分享 ==================== */
 const defaultPkgKey = PRICING_SPEC.packages[DEMO_CONFIG.defaultPackage]
   ? DEMO_CONFIG.defaultPackage
   : "front_ppf";
 
 const state = {
+  brand: "",
+  model: "",
   vehicle: PRICING_SPEC.carTypes[DEMO_CONFIG.defaultVehicle]
     ? DEMO_CONFIG.defaultVehicle
     : "sedan",
@@ -388,6 +507,77 @@ const state = {
   privacyAccepted: false,
 };
 
+function restoreStateFromHash() {
+  const hash = window.location.hash || "";
+  if (!hash.startsWith("#quote=")) return;
+  try {
+    const params = new URLSearchParams(hash.slice(7));
+    const b = params.get("b") || "";
+    const m = params.get("m") || "";
+    const v = params.get("v");
+    const pkg = params.get("pkg");
+    const tier = params.get("tier");
+    const mat = params.get("mat");
+    const color = params.get("color");
+    const finish = params.get("finish");
+    const parts = params.get("parts");
+    const addons = params.get("addons");
+
+    if (b && CAR_CATALOG[b]) {
+      state.brand = b;
+      const found = CAR_CATALOG[b].find((item) => item.model === m);
+      if (found) {
+        state.model = found.model;
+        state.vehicle = found.tier;
+      }
+    }
+    if (v && PRICING_SPEC.carTypes[v]) state.vehicle = v;
+    if (pkg && PRICING_SPEC.packages[pkg]) {
+      state.packageId = pkg;
+      state.selectedParts = new Set(PRICING_SPEC.packages[pkg].defaultParts);
+    }
+    if (tier && PRICING_SPEC.tiers[tier]) state.tier = tier;
+    if (mat === "ppf" || mat === "wrap") state.customMaterial = mat;
+    if (color && PRICING_SPEC.wrapColors.some((c) => c.id === color)) state.wrapColorId = color;
+    if (finish && PRICING_SPEC.wrapFinishes[finish]) state.wrapFinish = finish;
+    if (parts !== null && parts.length > 0) {
+      const validParts = parts.split(",").filter((p) => PRICING_SPEC.parts[p]);
+      if (validParts.length) state.selectedParts = new Set(validParts);
+    }
+    if (addons) {
+      addons.split(",").forEach((a) => {
+        if (PRICING_SPEC.addOns[a]) state.addOns.add(a);
+      });
+    }
+  } catch {
+    // 忽略異常 hash
+  }
+}
+
+function buildShareUrl() {
+  const params = new URLSearchParams();
+  if (state.brand) params.set("b", state.brand);
+  if (state.model) params.set("m", state.model);
+  params.set("v", state.vehicle);
+  params.set("pkg", state.packageId);
+  params.set("tier", state.tier);
+  if (state.packageId === "custom_parts") params.set("mat", state.customMaterial);
+  if (resolveVisualMode(state) === "wrap") {
+    params.set("color", state.wrapColorId);
+    params.set("finish", state.wrapFinish);
+  }
+  params.set("parts", PRICING_SPEC.partOrder.filter((id) => state.selectedParts.has(id)).join(","));
+  if (state.addOns.size > 0) params.set("addons", [...state.addOns].join(","));
+  return `${window.location.origin}${window.location.pathname}#quote=${params.toString()}`;
+}
+
+function syncUrlHash() {
+  const nextHash = `#quote=${buildShareUrl().split("#quote=")[1]}`;
+  if (window.location.hash !== nextHash) {
+    history.replaceState(null, "", nextHash);
+  }
+}
+
 let toastTimer = null;
 
 /* ==================== DOM 參照 ==================== */
@@ -397,6 +587,10 @@ const els = {
   demoBadge: document.getElementById("demo-badge"),
   footerShopInfo: document.getElementById("footer-shop-info"),
   mobilePeekPrice: document.getElementById("mobile-peek-price"),
+  brandSelect: document.getElementById("brand-select"),
+  modelSelect: document.getElementById("model-select"),
+  btnShareTop: document.getElementById("btn-share-top"),
+  mappedStatusText: document.getElementById("mapped-status-text"),
   vehicleOptions: document.getElementById("vehicle-options"),
   packageOptions: document.getElementById("package-options"),
   customServiceBlock: document.getElementById("custom-service-block"),
@@ -426,6 +620,7 @@ const els = {
   privacyLabel: document.getElementById("privacy-label"),
   privacyError: document.getElementById("privacy-error"),
   btnLineCta: document.getElementById("btn-line-cta"),
+  btnCopyLink: document.getElementById("btn-copy-link"),
   btnCopyOnly: document.getElementById("btn-copy-only"),
   toast: document.getElementById("toast"),
 };
@@ -441,11 +636,40 @@ function hydrateBranding() {
   document.title = `${DEMO_CONFIG.shopName}｜透明區間線上初估價`;
 }
 
-/* ==================== 渲染函式 ==================== */
+/* ==================== 渲染廠牌與車款下拉 ==================== */
+function renderBrandSelect() {
+  const options = ['<option value="">請選擇廠牌…</option>'];
+  for (const brand of Object.keys(CAR_CATALOG)) {
+    options.push(
+      `<option value="${brand}" ${state.brand === brand ? "selected" : ""}>${brand}</option>`
+    );
+  }
+  els.brandSelect.innerHTML = options.join("");
+}
+
+function renderModelSelect() {
+  if (!state.brand || !CAR_CATALOG[state.brand]) {
+    els.modelSelect.innerHTML = '<option value="">請先選擇廠牌</option>';
+    els.modelSelect.disabled = true;
+    return;
+  }
+  els.modelSelect.disabled = false;
+  const models = CAR_CATALOG[state.brand];
+  const options = ['<option value="">請選擇車款…</option>'];
+  for (const item of models) {
+    const tierLabel = PRICING_SPEC.carTypes[item.tier].label;
+    options.push(
+      `<option value="${item.model}" ${state.model === item.model ? "selected" : ""}>${item.model}（${tierLabel}）</option>`
+    );
+  }
+  els.modelSelect.innerHTML = options.join("");
+}
+
+/* ==================== 渲染其他控制項 ==================== */
 function renderVehicleOptions() {
   els.vehicleOptions.innerHTML = Object.entries(PRICING_SPEC.carTypes)
     .map(([key, info]) => {
-      const multLabel = info.multiplier === 1 ? "基準價格" : `係數 ×${info.multiplier.toFixed(2)}`;
+      const multLabel = info.multiplier === 1 ? "基準 ×1.00" : `係數 ×${info.multiplier.toFixed(2)}`;
       return `
       <button type="button" class="vehicle-btn ${state.vehicle === key ? "is-selected" : ""}" data-vehicle="${key}" role="radio" aria-checked="${state.vehicle === key}">
         <span class="vehicle-code">${info.labelEn}</span>
@@ -558,8 +782,8 @@ function renderAddOnOptions() {
     .map(([key, addon]) => {
       const checked = state.addOns.has(key);
       const raw = addon.priceByCarType[state.vehicle] || addon.priceByCarType.sedan;
-      const pMin = roundTo(raw[0] * mult, 500);
-      const pMax = roundTo(raw[1] * mult, 500);
+      const pMin = roundTo(raw[0] * mult, 100);
+      const pMax = roundTo(raw[1] * mult, 100);
       return `
       <label class="addon-row ${checked ? "is-checked" : ""}">
         <input type="checkbox" data-addon="${key}" ${checked ? "checked" : ""} />
@@ -574,6 +798,14 @@ function renderAddOnOptions() {
 }
 
 /* ==================== 摘要文字 ==================== */
+function getCarDisplayLabel() {
+  const carType = PRICING_SPEC.carTypes[state.vehicle];
+  if (state.brand && state.model) {
+    return `${state.brand} ${state.model}（${carType.label}）`;
+  }
+  return `${carType.label} (${carType.labelEn})`;
+}
+
 function buildAppearanceText(visualMode) {
   const colorObj = PRICING_SPEC.wrapColors.find((c) => c.id === state.wrapColorId);
   const finObj = PRICING_SPEC.wrapFinishes[state.wrapFinish];
@@ -583,7 +815,6 @@ function buildAppearanceText(visualMode) {
 }
 
 function buildLineSummary(quote) {
-  const carType = PRICING_SPEC.carTypes[state.vehicle];
   const pkg = PRICING_SPEC.packages[state.packageId];
   const tier = PRICING_SPEC.tiers[state.tier];
   const partsText = quote.selectedPartIds.length
@@ -597,7 +828,7 @@ function buildLineSummary(quote) {
   return [
     `【${DEMO_CONFIG.shopName}｜線上初估需求單】`,
     "────────────────────",
-    `車型級距：${carType.label} (${carType.labelEn})`,
+    `愛車資訊：${getCarDisplayLabel()}`,
     `施作項目：${pkg.label}`,
     `選取部位：${partsText}`,
     `等級方案：${tier.label}（${quote.warrantyText}）`,
@@ -606,9 +837,10 @@ function buildLineSummary(quote) {
     "────────────────────",
     `參考區間：${rangeText}`,
     `預估工期：${quote.daysText}`,
+    `試算連結：${buildShareUrl()}`,
     "────────────────────",
     "車主補充（選填）：",
-    "・實際車款／年份：",
+    "・車款年份／車色：",
     "・預計施工日期：",
     "・是否有舊膜／重烤漆／刮傷：",
     "（建議一併傳送車頭、車側 2–3 張實車照片，方便師傅更精準評估）",
@@ -626,6 +858,8 @@ function syncUI() {
   els.customServiceBlock.hidden = state.packageId !== "custom_parts";
   els.wrapStyleBlock.hidden = visualMode !== "wrap";
 
+  renderBrandSelect();
+  renderModelSelect();
   renderVehicleOptions();
   renderPackageOptions();
   renderServiceTypeOptions();
@@ -633,6 +867,11 @@ function syncUI() {
   renderPartToggleGrid();
   renderGradeOptions();
   renderAddOnOptions();
+
+  els.mappedStatusText.textContent =
+    state.brand && state.model
+      ? `已依 ${state.brand} ${state.model} 自動對應：${carType.label}（係數 ×${carType.multiplier.toFixed(2)}）`
+      : `目前級距：${carType.label}（係數 ×${carType.multiplier.toFixed(2)}）`;
 
   if (els.fullPkgTip) els.fullPkgTip.hidden = !quote.suggestFullPackage;
 
@@ -648,7 +887,7 @@ function syncUI() {
   els.quoteDays.textContent = `預估工期：${quote.daysText}`;
   els.quotePartsTag.textContent = `已選 ${quote.selectedPartIds.length} 個部位`;
 
-  els.summaryVehicle.textContent = `${carType.label} (${carType.labelEn})`;
+  els.summaryVehicle.textContent = getCarDisplayLabel();
   els.summaryAppearance.textContent = buildAppearanceText(visualMode);
   els.summaryParts.textContent = quote.selectedPartIds.length
     ? quote.selectedPartIds.map((pid) => PRICING_SPEC.parts[pid].label).join("、")
@@ -658,6 +897,8 @@ function syncUI() {
   els.quoteIncludedList.innerHTML = quote.included.map((item) => `<li>${item}</li>`).join("");
   els.quoteExcludedList.innerHTML = quote.excluded.map((item) => `<li>${item}</li>`).join("");
   els.lineSummaryPreview.textContent = buildLineSummary(quote);
+
+  syncUrlHash();
 }
 
 /* ==================== 部位切換 ==================== */
@@ -712,10 +953,34 @@ async function copyTextSafe(text) {
 
 /* ==================== 事件綁定 ==================== */
 function bindEvents() {
+  els.brandSelect.addEventListener("change", () => {
+    state.brand = els.brandSelect.value;
+    state.model = "";
+    syncUI();
+  });
+
+  els.modelSelect.addEventListener("change", () => {
+    state.model = els.modelSelect.value;
+    const found = (CAR_CATALOG[state.brand] || []).find((i) => i.model === state.model);
+    if (found) state.vehicle = found.tier;
+    syncUI();
+  });
+
+  const handleCopyShareLink = async () => {
+    const url = buildShareUrl();
+    const ok = await copyTextSafe(url);
+    showToast(ok ? "已複製試算連結！可直接貼給家人或朋友看這組價格" : "複製失敗，請直接複製瀏覽器網址列");
+  };
+
+  els.btnShareTop.addEventListener("click", handleCopyShareLink);
+  els.btnCopyLink.addEventListener("click", handleCopyShareLink);
+
   els.vehicleOptions.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-vehicle]");
     if (!btn) return;
     state.vehicle = btn.dataset.vehicle;
+    state.brand = "";
+    state.model = "";
     syncUI();
   });
 
@@ -804,5 +1069,6 @@ function bindEvents() {
 }
 
 hydrateBranding();
+restoreStateFromHash();
 bindEvents();
 syncUI();
